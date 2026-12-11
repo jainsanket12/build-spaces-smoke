@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrappable AI business ideas</title>
+<meta name="claude:search" content="A shortlist of eight small-business software ideas that AI makes practical and that a small team could grow without venture funding. A scoring matrix ranks them on six criteria, followed by a write-up of each idea with who pays, pricing, main risk and a first test. Also an idea scorecard, opportunity comparison or startup idea list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a document to read, ranking first
+   IDEA a journal article: a ruled comparison table as the lead figure, then one reading column with margin notes
+   PICTURE scoring matrix: eight ideas as rows, six criteria as dot columns, total as a bar, top three marked
+   COLOUR white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
+   TYPE Spectral 500 + Inter
+   LAYOUT laptop: title and verdict over a full-width matrix, then 680px column with notes; phone: title, matrix as stacked rows, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e8f2);--mut:light-dark(#5d6170,#a1a4b8);--rule:light-dark(#dcdde4,#2a2d42);--acc:light-dark(#1d2bd8,#8f99ff);--tint:light-dark(#f2f3f8,#151729);--off:light-dark(#d6d8e2,#33364d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:28ch}
+h2{font-size:clamp(25px,3vw,32px);margin:56px 0 14px}
+h3{font-size:23px;margin:0 0 10px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.lede{font-size:18px;max-width:64ch;margin-top:18px}
+.mx{margin-top:32px;border-top:2px solid var(--ink)}
+.mx table{width:100%;border-collapse:collapse}
+.mx th{font-size:13px;font-weight:600;color:var(--mut);text-align:center;padding:10px 6px 8px;border-bottom:1.5px solid var(--ink);vertical-align:bottom;line-height:1.3}
+.mx th:first-child,.mx th:last-child{text-align:left}
+.mx td{border-bottom:1px solid var(--rule);padding:10px 6px;text-align:center}
+.mx td:first-child{text-align:left;padding-left:0}
+.mx tr.top td:first-child a{font-weight:600}
+.mx td a{color:var(--ink);text-decoration:none}
+.mx td a:hover{color:var(--acc);text-decoration:underline}
+.mx .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);margin-left:8px;white-space:nowrap}
+.dots{display:inline-flex;gap:4px;flex:none}
+.dots i{width:11px;height:11px;flex:none;border-radius:50%;background:var(--off);display:block}
+.dots i.on{background:var(--ink)}
+.top .dots i.on{background:var(--acc)}
+.tot{display:flex;align-items:center;gap:10px;min-width:150px}
+.tot .bar{height:12px;background:var(--off);flex:1}
+.tot .bar span{display:block;height:100%;background:var(--ink)}
+.top .tot .bar span{background:var(--acc)}
+.tot b{font-variant-numeric:tabular-nums;width:2.6em;text-align:right;font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:56px;max-width:1140px;margin:0 auto}
+.facts{display:grid;gap:18px;align-content:start;position:sticky;top:24px}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px;margin:0}
+.idea{border-top:1px solid var(--rule);padding:26px 0 8px}
+.idea .rank{font-size:14px;color:var(--mut);margin-bottom:4px}
+.idea.top .rank{color:var(--acc);font-weight:600}
+.idea dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 16px;margin:0 0 14px}
+.idea dt{font-size:14px;font-weight:600;color:var(--mut)}
+.idea dd{margin:0}
+ul,ol{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:8px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:20px}
+.nav a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.small{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr);gap:24px}.facts{position:static}}
+@media(max-width:760px){.mx thead{display:none}.mx tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}.mx td{border:0;padding:2px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-size:14px}.mx td::before{content:attr(data-l);color:var(--mut)}.mx td:first-child,.mx td:last-child{grid-column:1/-1}.mx td:first-child{font-size:17px;display:block}.mx td:first-child::before{content:none}.idea dl{grid-template-columns:minmax(0,1fr);gap:2px}.idea dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Freight auditing, insurance-certificate tracking and public records requests look like the best AI businesses to bootstrap</h1>
+  <p class="lede">The strongest ideas share the HOA idea’s pattern. A middleman charges for routine paperwork, AI can now do most of that paperwork, and the customers are too small or too scattered for venture-backed companies to chase. Eight ideas fit. The scores below are my judgment, not research, and the competitors are named from memory, so check them before acting.</p>
+
+  <div class="mx scroll" id="matrix">
+   <table>
+    <thead><tr><th>Idea</th><th>Budget already exists</th><th>AI does the core work</th><th>Room beside funded players</th><th>Easy to reach buyers</th><th>Customers stay</th><th>Low cost of mistakes</th><th>Total of 18</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <p class="small" style="margin-top:10px">Each criterion scored 1–3. Top three in blue. Select an idea to read its write-up.</p>
+
+  <nav class="nav" aria-label="Sections">
+   <a href="#rules">How to judge an idea</a><a href="#ideas">The eight ideas</a><a href="#avoid">What to avoid</a><a href="#next">Next step</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="cols">
+  <article>
+   <h2 id="rules">Four tests separate a lasting business from an AI wrapper</h2>
+   <ol>
+    <li><strong>Be paid for a result or a document, not for “AI”.</strong> General assistants improve every few months, so a thin layer on top loses its edge. Software that runs a whole workflow in one niche, with its rules and deadlines built in, keeps its value.</li>
+    <li><strong>Look where someone already pays a person.</strong> If a bookkeeper, consultant or service firm is paid to do it, the budget exists. You sell a faster or cheaper version.</li>
+    <li><strong>Pick a group you can reach through one channel</strong>, such as a trade association, a state agency list or a few online groups. “Small businesses” in general is not a market you can reach.</li>
+    <li><strong>Stay out of crowded spaces.</strong> Funded companies already fill several obvious ones (see below).</li>
+   </ol>
+
+   <h2 id="ideas">The eight ideas, ranked</h2>
+   <div id="cards"></div>
+
+   <h2 id="avoid">Spaces that are already crowded</h2>
+   <ul>
+    <li><strong>Chargeback disputes for online stores</strong>: several funded companies already sell this.</li>
+    <li><strong>Restaurant invoice processing</strong>: restaurant accounting suites already cover it.</li>
+    <li><strong>Bookkeeping for small landlords</strong>: many free and low-cost tools already exist.</li>
+    <li><strong>Lien waivers for subcontractors</strong>: the main tool was bought by a large construction software company.</li>
+    <li><strong>General writing, meeting notes or chat assistants</strong>: the AI labs and big platforms give these away.</li>
+   </ul>
+
+   <h2 id="next">Test the top three before writing code</h2>
+   <p>Each of the top three can be tested by hand in a few weeks. Do the work manually for five customers, charge for it, and see whether they pay again. Build only the parts you got tired of doing by hand.</p>
+   <p class="small">Companion page: <a href="https://claude.ai/artifact/Gu8HwqBTxrjRV8atu6K7Pv">Self-managed HOA software evaluation</a>.</p>
+  </article>
+
+  <aside class="facts" aria-label="Margin notes">
+   <p class="note">The pattern: a middleman charging for paperwork, customers too small for funded companies, and a clear way to reach them.</p>
+   <p class="note">Pricing tied to a result (a share of money recovered) is the easiest sale for a small company: the customer pays only when it works.</p>
+   <p class="note">Before picking one, check each competitor named here. They come from memory, not research.</p>
+  </aside>
+ </div>
+</main>
+
+<script>
+{
+const crit=['Budget already exists','AI does the core work','Room beside funded players','Easy to reach buyers','Customers stay','Low cost of mistakes'];
+const ideas=[
+ {id:'freight',name:'Freight bill auditing for small online sellers',s:[3,3,2,2,2,3],
+  who:'Online sellers shipping roughly $50k–2M a year',
+  work:'Compares every carrier invoice with agreed rates and delivery data, finds late deliveries and overcharges, then files the refund claims.',
+  price:'A share of money recovered, commonly 25–50% in this trade',
+  why:'The customer pays only when you find money, so selling is easy. The work is mechanical and the large audit firms ignore small shippers.',
+  risk:'Carriers tighten refund terms, and you need access to the seller’s shipping accounts.',
+  test:'Get three months of invoices from five sellers, audit them by hand and measure what you recover.'},
+ {id:'coi',name:'Insurance-certificate tracking for small general contractors',s:[2,3,2,2,3,2],
+  who:'General contractors with 10–50 subcontractors',
+  work:'Reads each subcontractor’s certificate of insurance, checks limits and named insureds against the contract, and chases expiring policies.',
+  price:'$50–200 a month',
+  why:'It’s a weekly chore people hate, and a lapsed policy can turn one accident into a lawsuit. Once subcontractors are set up, contractors rarely switch.',
+  risk:'Funded tools such as myCOI and Jones serve larger contractors and could move down-market.',
+  test:'Interview ten contractors: how many subcontractors, how they track certificates today, and the last time a lapse caused trouble.'},
+ {id:'records',name:'Public records requests for small towns and school districts',s:[2,2,3,1,3,2],
+  who:'Town clerks and school district offices',
+  work:'Logs each request, finds matching records, suggests redactions and tracks the legal response deadline.',
+  price:'$200–800 a month on an annual contract',
+  why:'One-person offices face legal deadlines and growing request volumes. Customers almost never leave, and funded players focus on cities and states.',
+  risk:'Government buying is slow, often tied to the budget year. GovQA serves larger governments.',
+  test:'Read the public request logs of twenty small towns, then call ten clerks about volume and time spent.'},
+ {id:'therapy',name:'Insurance denial appeals for solo therapists and physical therapists',s:[3,2,2,2,2,1],
+  who:'Small practices that bill insurance',
+  work:'Reads the denial, pulls the relevant chart notes and drafts an appeal in the insurer’s required format.',
+  price:'A share of money recovered, or a flat fee per appeal',
+  why:'Denied claims are lost income the practice already wants back, and billing services charge a percentage of everything.',
+  risk:'Patient-privacy compliance adds cost, and a weak appeal wastes the one chance to recover.',
+  test:'Ask ten practice owners for their denial rate and current appeal process, then draft appeals for two of them.'},
+ {id:'tax',name:'Property tax appeals, one region at a time',s:[3,3,1,1,1,3],
+  who:'Homeowners and small landlords',
+  work:'Finds comparable sales, spots overassessments and drafts the county appeal.',
+  price:'A share of the first year’s savings',
+  why:'No savings, no fee. County data is public, so you can start in one county.',
+  risk:'Ownwell already does this nationally with venture funding. Demand is seasonal and customers come once a year.',
+  test:'Choose one county with public data and file fifty appeals before the next deadline.'},
+ {id:'bids',name:'Government bid finding and drafting for small contractors',s:[1,2,2,2,1,3],
+  who:'Local service firms such as janitorial, landscaping and IT',
+  work:'Matches open local bids to the firm and drafts the response from its past proposals.',
+  price:'$100–300 a month',
+  why:'Small firms miss bids they could win because finding and writing them takes days.',
+  risk:'Win rates vary, and firms cancel when a few bids are lost.',
+  test:'Collect bids from three states’ portals and track whether ten firms bid more and win.'},
+ {id:'customs',name:'Customs paperwork for small importers',s:[2,2,2,2,2,1],
+  who:'Small importers and online brands',
+  work:'Suggests tariff classifications and prepares the paperwork the customs broker needs.',
+  price:'Per shipment or a monthly fee',
+  why:'Tariff changes have made classification a constant cost for small importers.',
+  risk:'A wrong classification means penalties, and rules change often.',
+  test:'Interview ten importers about broker fees and classification disputes.'},
+ {id:'takeoff',name:'Quantity estimates from building plans for one trade',s:[2,2,1,2,2,1],
+  who:'Small painting, flooring or roofing contractors',
+  work:'Reads the plans and measures areas, lengths and materials for an estimate.',
+  price:'$100–300 a month',
+  why:'Estimating takes hours per bid, and most bids are lost.',
+  risk:'An inaccurate estimate loses money on the job. Togal.AI and others already serve general estimating.',
+  test:'Run twenty real plans through by hand and compare with the contractor’s own measurements.'}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tot=i=>i.s.reduce((a,b)=>a+b,0);
+const dots=n=>`<span class="dots" aria-label="${n} of 3">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
+document.getElementById('rows').innerHTML=ideas.map((i,ix)=>`<tr class="${ix<3?'top':''}"><td><a href="#${i.id}">${esc(i.name)}</a>${ix<3?'<span class="tag">Top three</span>':''}</td>${i.s.map((n,k)=>`<td data-l="${esc(crit[k])}">${dots(n)}</td>`).join('')}<td data-l="Total"><div class="tot"><div class="bar"><span style="width:${tot(i)/18*100}%"></span></div><b>${tot(i)}</b></div></td></tr>`).join('');
+document.getElementById('cards').innerHTML=ideas.map((i,ix)=>`<section class="idea${ix<3?' top':''}" id="${i.id}"><p class="rank">${ix+1} of ${ideas.length} · ${tot(i)} of 18</p><h3>${esc(i.name)}</h3><dl><dt>Who pays</dt><dd>${esc(i.who)}</dd><dt>What AI does</dt><dd>${esc(i.work)}</dd><dt>Pricing</dt><dd>${esc(i.price)}</dd><dt>Why it fits</dt><dd>${esc(i.why)}</dd><dt>Main risk</dt><dd>${esc(i.risk)}</dd><dt>First test</dt><dd>${esc(i.test)}</dd></dl></section>`).join('');
+}
+</script>
+</body>
+</html>
