@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-managed HOA software evaluation</title>
+<meta name="claude:search" content="An evaluation of a startup idea: flat-priced software for homeowners associations that run themselves without a management company. It reads like a journal article with a live chart and calculator showing how home-sale resale certificate fees could offset the subscription, a state fee-cap table, risks and next steps. Also a market assessment, business case or idea teardown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a document to read, decision first
+   IDEA a journal article: one reading column, wide figures breaking out, notes in the margin
+   PICTURE live chart: subscription cost vs the HOA's share of resale-certificate fees by HOA size, driven by a calculator
+   COLOUR white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
+   TYPE Spectral 500 + Inter
+   LAYOUT laptop: title and verdict over a wide chart+calculator, then a 680px column with margin notes; phone: title, chart, controls, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e8f2);--mut:light-dark(#5d6170,#a1a4b8);--rule:light-dark(#dcdde4,#2a2d42);--acc:light-dark(#1d2bd8,#8f99ff);--tint:light-dark(#f2f3f8,#151729);--warn:light-dark(#a3261b,#ff9b8f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
+h2{font-size:clamp(25px,3vw,32px);margin:56px 0 14px}
+h3{font-size:21px;margin:30px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.lede{font-size:18px;max-width:62ch;margin-top:18px}
+.cols{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:56px;max-width:1140px;margin:0 auto}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px}
+.facts{display:grid;gap:18px;align-content:start;position:sticky;top:24px}
+.fact b{display:block;font:600 clamp(24px,2.6vw,30px)/1.1 Spectral,Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+.fact span{font-size:14px;color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:48px;align-items:end}
+.figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;margin-top:36px;border-top:2px solid var(--ink);padding-top:18px}
+.figure h3{margin:0 0 4px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.panel{background:var(--tint);padding:18px;display:grid;gap:14px;align-content:start}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--acc);font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acc);background:transparent}
+input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.read{border-top:1px solid var(--rule);padding-top:12px}
+.read b{display:block;font:600 34px/1.05 Spectral,Georgia,serif;color:var(--acc)}
+.read p{font-size:14px;margin:6px 0 0}
+button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;justify-self:start}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ul,ol{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:8px}
+.scroll{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);border-bottom:1.5px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td.n{white-space:nowrap}
+.flag{color:var(--warn);font-weight:500}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:24px}
+.nav a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.src{font-size:14px;color:var(--mut)}
+.src li{margin-bottom:4px;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.cols,.top,.figure{grid-template-columns:minmax(0,1fr);gap:24px}.facts{position:static;grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}}
+@media(max-width:600px){.fig{min-height:300px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Self-managed HOA software is worth building only with a sharper angle than price</h1>
+   <p class="lede">Flat pricing beats a management company, but it doesn’t beat the software these boards already buy. PayHOA and at least five others sell flat plans to self-managed associations at about $39–$249 a month. The strongest part of the idea is one the pitch treats as a complaint: the fee charged on every home sale. Buyers pay it, not the association, and for a mid-size HOA it can cover most of the subscription.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>112–149k</b><span>self-managed US associations (your research)</span></div>
+   <div class="fact"><b>$39–$249/mo</b><span>flat plans competitors already sell</span></div>
+   <div class="fact"><b>~$64M/yr</b><span>resale-certificate fees in this segment (estimate, see below)</span></div>
+  </div>
+ </div>
+
+ <div class="wrap figure" id="calc">
+  <div>
+   <h3>Above about 100 homes, resale fees cover more than half the subscription</h3>
+   <p class="small">Annual subscription vs the association’s share of resale-certificate fees, by number of homes. Move the controls to test your own numbers.</p>
+   <div class="fig" id="chart" role="img" aria-label="Line chart of yearly subscription cost and the association's resale fee income by HOA size"></div>
+  </div>
+  <div class="panel">
+   <div class="ctl"><label for="homes">Homes in the association <output id="o-homes"></output></label><input type="range" id="homes" min="10" max="400" step="5" value="120"></div>
+   <div class="ctl"><label for="fee">Certificate fee charged <output id="o-fee"></output></label><input type="range" id="fee" min="100" max="450" step="5" value="275"></div>
+   <div class="ctl"><label for="take">Your processing cut per order <output id="o-take"></output></label><input type="range" id="take" min="0" max="150" step="5" value="75"></div>
+   <div class="ctl"><label for="turn">Homes sold per year <output id="o-turn"></output></label><input type="range" id="turn" min="2" max="10" step="0.5" value="4.5"></div>
+   <div class="read">
+    <b id="r-cover"></b>
+    <p id="r-text"></p>
+    <p id="r-you"></p>
+   </div>
+   <button type="button" id="reset">Reset to defaults</button>
+  </div>
+ </div>
+ <p class="wrap small" style="margin-top:12px">Assumed tiers: $49/mo up to 50 homes, $99 up to 150, $199 above. The 4.5% annual turnover is an estimate from national home-sale rates. The default fee sits inside most state caps.</p>
+
+ <nav class="wrap nav" aria-label="Sections">
+  <a href="#holds">What holds up</a><a href="#problems">Problems with the pitch</a><a href="#resale">Resale certificates</a><a href="#states">State rules</a><a href="#offer">The offer</a><a href="#risks">Risks</a><a href="#other">Other ways to win</a><a href="#next">Next steps</a>
+ </nav>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="cols">
+  <article>
+   <h2 id="holds">The problem is real and customers rarely leave</h2>
+   <ul>
+    <li><strong>Easy to explain.</strong> Per-action fees, records held by the manager, and money mishandled from the HOA’s account make a strong story.</li>
+    <li><strong>Sticky revenue.</strong> Annual contracts and a painful switch keep customers in place.</li>
+    <li><strong>Big enough for a bootstrapped company.</strong> 130k associations × about $1,000 a year is roughly $130M if every one paid. A realistic 5–10% share is about $6–13M in yearly recurring revenue. That’s solid, but not venture scale on subscriptions alone.</li>
+   </ul>
+
+   <h2 id="problems">The pitch compares itself to the wrong competitor</h2>
+   <ol>
+    <li><strong>Flat pricing is the norm.</strong> PayHOA runs about $49–$249/mo in tiers by unit count. Easy HOA starts at $49, HOA Hub at $59, HOA Start at about $39, RunHOA at $399 a year. The proposed $49–199 band sits inside theirs.</li>
+    <li><strong>“Processing included” fails on cards.</strong> A 300-home HOA collecting $1,200 a year per home takes in $360k. Card fees near 2.9% are about $10k a year, against $2,388 of subscription revenue. Bank transfers at about $0.50 each cost about $600 a year. Include bank transfers and pass card fees to the payer, as competitors do.</li>
+    <li><strong>The anecdote doesn’t fit the price.</strong> Managing 300 homes typically costs about $12–25 per home per month (my estimate), or $43–90k a year. A fifth of that is $700–1,500 a month, well above $199. That HOA probably bought software plus outside bookkeeping, or a pricier product.</li>
+    <li><strong>Most self-managed HOAs never had a manager.</strong> They run on spreadsheets, checks and a treasurer. For a 30-home HOA with $6k a year in dues, $49/mo is about 10% of the budget.</li>
+    <li><strong>Churn comes from board turnover.</strong> A new treasurer brings their own tools, or a tired board hires a manager again.</li>
+    <li><strong>Notices carry legal risk.</strong> Florida ch. 720, California’s Davis-Stirling Act and Texas Property Code ch. 209 set wording, cure periods and delivery rules. Getting it wrong exposes the board.</li>
+   </ol>
+
+   <h2 id="resale">Resale certificates are the strongest part of the idea</h2>
+   <p>The pitch counts “$500 per home sale” as a fee the HOA suffers. In practice that fee is usually paid by the buyer or seller at closing. Today the management company keeps it, which is why so many managers charge it. A self-managed board can charge it too, inside state limits, and keep most of it. Software that does that turns a cost line into income.</p>
+
+   <h3>Four separate charges happen at a sale</h3>
+   <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>Charge</th><th>What it is</th><th>Who usually pays</th><th>Who keeps it today</th></tr></thead>
+     <tbody>
+      <tr><td>Resale certificate / disclosure packet</td><td>Governing documents, budget, reserves, pending violations and lawsuits for the buyer</td><td>Buyer side, on the closing statement</td><td>Management company or its document vendor</td></tr>
+      <tr><td>Estoppel / payoff letter</td><td>Exact amount the seller owes the HOA, binding on the association</td><td>Buyer or seller, per contract</td><td>Management company or document vendor</td></tr>
+      <tr><td>Transfer fee</td><td>Charge for updating ownership records</td><td>Often the seller, negotiable</td><td>Association or manager, per governing documents</td></tr>
+      <tr><td>Capital contribution</td><td>One-time payment into the HOA’s funds</td><td>Usually the buyer</td><td>Association</td></tr>
+     </tbody>
+    </table>
+   </div>
+
+   <h3>How incumbents handle it</h3>
+   <p>HomeWiseDocs and CondoCerts sell these documents for management companies. HomeWiseDocs pitches managers a 25–50% revenue increase, with its fee added on top of what the manager charges, and CondoCerts pricing is set by each management company. PayHOA, the closest competitor, now integrates HomeWiseDocs. The buyer side pays and the association isn’t billed, but PayHOA’s help center says the association’s money from a sale comes from its own transfer fees or dues, not from the packet fee. That gap is the opening: give the association most of the certificate fee.</p>
+
+   <h3 id="states">Each state sets its own cap and deadline</h3>
+   <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>State</th><th>Fee limit</th><th>Notable rule</th></tr></thead>
+     <tbody>
+      <tr><td>Texas</td><td class="n">$375 certificate, $75 update</td><td>No fee if not delivered on time</td></tr>
+      <tr><td>Florida</td><td class="n">$299 estoppel</td><td>Up to $119 rush, $179 more if delinquent; no fee if late; association bound by the amount stated</td></tr>
+      <tr><td>Arizona</td><td class="n">$400 total</td><td>Plus a rush fee and an update fee</td></tr>
+      <tr><td>Nevada</td><td class="n">About $185, inflation-adjusted</td><td>Statement of demand about $165; up to $100 more for rush</td></tr>
+      <tr><td>Virginia</td><td class="n">About $177 electronic</td><td class="flag">Sources disagree ($176.64 vs $211.96 paper); verify</td></tr>
+      <tr><td>California</td><td class="n">No dollar cap</td><td>Limited to actual cost and must be itemized</td></tr>
+      <tr><td>Colorado</td><td class="n">No dollar cap</td><td>Per secondary sources</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p class="small">From secondary summaries. Confirm every figure against current statute before building on it.</p>
+
+   <h3 id="offer">What the product would do</h3>
+   <ul>
+    <li><strong>The board sets its fee</strong> up to the state cap, and the association keeps everything above your flat processing cut.</li>
+    <li><strong>The certificate builds itself</strong> from the ledger, budget, reserve balance, violations and document library the board already keeps in the product. Accuracy is the point: in Florida the association is bound by the amount it states.</li>
+    <li><strong>A deadline clock</strong> starts when an order arrives, with reminders to the treasurer. A late certificate in Texas or Florida earns nothing.</li>
+    <li><strong>A public order page for each HOA</strong>, so title companies stop chasing a volunteer by email. That solves the title company’s problem as well as the board’s.</li>
+    <li><strong>Payoff at closing</strong> posts straight to the seller’s ledger and closes the account.</li>
+   </ul>
+
+   <h3>How big the segment is</h3>
+   <p>Assume self-managed HOAs average about 40 homes (my guess; CAI’s overall average is about 77 homes per association, and self-managed ones run smaller). 130k associations is then about 5.2M homes. At 4.5% sold a year, that’s about 234k sales and roughly $64M a year in certificate fees at $275 each. A $75 processing cut on every one would be about $18M a year. That’s a ceiling, but it’s more than many subscriptions add up to, and it grows with each customer without any extra charge to the board.</p>
+
+   <h3 id="risks">What could go wrong</h3>
+   <ul>
+    <li><strong>Lawmakers keep cutting these fees.</strong> A 2024 Florida bill (SB 278) proposed barring associations from charging for estoppel certificates. I couldn’t confirm whether it passed.</li>
+    <li><strong>Mistakes cost the HOA money.</strong> An understated balance can’t be collected later. The product has to be right, and the terms must say who carries an error.</li>
+    <li><strong>Small HOAs see few sales.</strong> A 25-home HOA may have one sale a year, so the offset is small exactly where budgets are tightest.</li>
+    <li><strong>Title companies use what they know.</strong> They already order from HomeWiseDocs and CondoCerts. The order page has to show up when they search for the HOA.</li>
+    <li><strong>Incumbents can copy it.</strong> PayHOA could start sharing the packet fee. Move first and be state-specific, which is slow for them to match.</li>
+   </ul>
+
+   <h2 id="other">Three more ways to stand out</h2>
+   <ul>
+    <li><strong>Reserve and bank partnerships.</strong> Reserve funds are large, idle deposits, and banks pay software vendors for those relationships. With resale fees, this is the way past the subscription ceiling.</li>
+    <li><strong>Software plus optional bookkeeping</strong> for boards leaving a manager. The 300-home anecdote shows they still want someone to do the work.</li>
+    <li><strong>A switching kit and board handover.</strong> Import the old manager’s exports, draft the termination letter, run a 30-day cutover, and make it easy for the next treasurer to take over.</li>
+   </ul>
+
+   <h2 id="next">Talk to treasurers and title officers before building</h2>
+   <ol>
+    <li>Interview 10–15 treasurers who left a management company in the last two years: what they use now and what still hurts.</li>
+    <li>Interview 5 title officers in Texas, Florida and Arizona: how they find a self-managed HOA, what they pay and how long they wait.</li>
+    <li>Read PayHOA’s and HomeWiseDocs’ current resale terms in full.</li>
+    <li>Have a lawyer confirm caps, deadlines and liability in three launch states.</li>
+   </ol>
+
+   <h2 id="sources">Sources</h2>
+   <ul class="src">
+    <li><a href="https://payhoa.com/?p=18">PayHOA pricing page</a></li>
+    <li><a href="https://butterflymx.com/blog/payhoa-software-review/">ButterflyMX, PayHOA review</a></li>
+    <li><a href="https://guideflow.com/blog/homeowners-association-software">Guideflow, HOA software roundup</a></li>
+    <li><a href="https://managecasa.com/articles/best-self-managed-hoa-software">ManageCasa, best self-managed HOA software 2026</a></li>
+    <li><a href="https://www.capterra.com/p/228279/RunHOA/">Capterra, RunHOA</a> · <a href="https://www.capterra.com/p/10039645/HOA-Hub/">HOA Hub</a> · <a href="https://www.capterra.com/p/10043205/AffordableHOA/">AffordableHOA</a></li>
+    <li><a href="https://intercom.help/payhoa/en/articles/13355435-introducing-resale-documents-with-homewisedocs">PayHOA help center, resale documents with HomeWiseDocs</a></li>
+    <li><a href="https://www.buildium.com/meet-homewisedocs">Buildium, meet HomeWiseDocs</a></li>
+    <li><a href="https://www.brex.com/tools/charge-finder/condocerts">Brex charge finder, CondoCerts</a></li>
+    <li><a href="https://realmanage.com/resources/blog/hoa-estoppel-letters/">RealManage, HOA estoppel letters</a> · <a href="https://www.hoa-os.com/blog/hoa-estoppel-fee-what-you-can-legally-charge">HOA-OS, estoppel fees by state</a></li>
+    <li><a href="https://havnhq.com/features/resale-certificates/fees">Havn, resale certificate fees by state</a> · <a href="https://hoadocsdirect.com/blogs/blog-hoa-document-fee-cheat-sheet-by-state.html">HOA Docs Direct, fee cheat sheet</a></li>
+    <li><a href="https://www.flsenate.gov/Session/Bill/2017/483/Analyses/h0483b.CCS.PDF">Florida House staff analysis, 2017</a> · <a href="https://flsenate.gov/Session/Bill/2024/278/BillText/Filed/HTML">Florida SB 278 (2024)</a></li>
+    <li><a href="https://foundation.caionline.org/wp-content/uploads/2024/01/2023StatsReviewDigital-002.pdf">CAI 2023 statistical review</a></li>
+   </ul>
+  </article>
+
+  <aside class="facts" aria-label="Margin notes">
+   <p class="note">Verdict: a reasonable bootstrapped business in a crowded, slow-selling niche. As pitched it’s a me-too product.</p>
+   <p class="note">Wedge: help boards leave their management company. Revenue: resale certificates and banking, not only the subscription.</p>
+   <p class="note">Every price, cap and estimate here comes from secondary sources or rough assumptions, marked where they appear.</p>
+  </aside>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ids=['homes','fee','take','turn'];
+const defs={homes:120,fee:275,take:75,turn:4.5};
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const tier=h=>h<=50?49:h<=150?99:199;
+const sub=h=>tier(h)*12;
+const net=(h,v)=>h*v.turn/100*Math.max(0,v.fee-v.take);
+const chart=$('chart');
+const vals=()=>({homes:+$('homes').value,fee:+$('fee').value,take:+$('take').value,turn:+$('turn').value});
+function draw(){
+ const v=vals(),W=chart.clientWidth,H=chart.clientHeight;
+ if(!W||!H)return;
+ const narrow=W<520,L=narrow?44:56,R=narrow?12:20,T=16,B=34;
+ const xs=[];for(let h=10;h<=400;h+=5)xs.push(h);
+ const ymax0=Math.max(...xs.map(h=>Math.max(sub(h),net(h,v))))*1.08;
+ const step=ymax0>8000?2000:ymax0>4000?1000:500;
+ const ymax=Math.ceil(ymax0/step)*step;
+ const X=h=>L+(h-10)/(390)*(W-L-R),Y=d=>T+(1-d/ymax)*(H-T-B);
+ let g='';
+ for(let d=0;d<=ymax;d+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(d)+4}" text-anchor="end">${d?'$'+(d/1000)+'k':'$0'}</text>`}
+ const xt=narrow?[100,200,300,400]:[50,100,150,200,250,300,350,400];
+ xt.forEach(h=>{g+=`<text x="${X(h)}" y="${H-12}" text-anchor="middle">${h}${h===400&&!narrow?' homes':''}</text>`});
+ let sp='',hp='';
+ xs.forEach((h,i)=>{const p=i?sub(xs[i-1]):sub(h);sp+=(i?`L${X(h)},${Y(p)}L`:'M')+`${X(h)},${Y(sub(h))}`;hp+=(i?'L':'M')+`${X(h)},${Y(net(h,v))}`});
+ g+=`<path d="${sp}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ g+=`<path d="${hp}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+ const mx=X(v.homes);
+ g+=`<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H-B}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+ g+=`<circle cx="${mx}" cy="${Y(sub(v.homes))}" r="5" fill="var(--ink)"/><circle cx="${mx}" cy="${Y(net(v.homes,v))}" r="6" fill="var(--acc)"/>`;
+ const ye=net(400,v),ys=sub(400),gap=Math.abs(Y(ye)-Y(ys))<20;
+ const ly1=Y(ys)+(gap&&ys<=ye?18:-8),ly2=Y(ye)+(gap&&ye<ys?18:-8);
+ g+=`<text x="${W-R}" y="${ly1}" text-anchor="end" style="fill:var(--ink);font-weight:600">Subscription</text>`;
+ g+=`<text x="${W-R}" y="${ly2}" text-anchor="end" style="fill:var(--acc);font-weight:600">${narrow?'HOA resale share':'HOA’s resale-fee share'}</text>`;
+ chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+function update(){
+ const v=vals();
+ $('o-homes').textContent=v.homes;
+ $('o-fee').textContent=money(v.fee);
+ $('o-take').textContent=money(v.take);
+ $('o-turn').textContent=v.turn+'%';
+ const s=sub(v.homes),n=net(v.homes,v),sales=v.homes*v.turn/100;
+ const pct=s?Math.round(n/s*100):0;
+ $('r-cover').textContent=pct+'% covered';
+ $('r-text').textContent=`A ${v.homes}-home HOA pays ${money(s)} a year and sells about ${sales.toFixed(1)} homes. At ${money(v.fee)} per certificate, it keeps ${money(n)} after your cut.`;
+ $('r-you').textContent=`You earn ${money(sales*v.take)} a year in processing on top of the subscription, ${s?Math.round(sales*v.take/s*100):0}% more revenue from this customer.`;
+ draw();
+}
+ids.forEach(k=>$(k).addEventListener('input',update));
+$('reset').addEventListener('click',()=>{ids.forEach(k=>{$(k).value=defs[k]});update()});
+const ro=new ResizeObserver(draw);ro.observe(chart);
+update();
+}
+</script>
+</body>
+</html>
