@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight bill auditing evaluation</title>
+<meta name="claude:search" content="An evaluation of a bootstrapped business idea: auditing shipping invoices and filing refund claims on a share of what is recovered. A calculator compares how many customers a parcel audit business and an LTL freight audit business would need, followed by competitors, carrier rules, risks and next steps. Also a market assessment, idea teardown or business case.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a document to read, decision first
+   IDEA a journal article: one reading column, a wide figure breaking out, notes in the margin
+   PICTURE customers needed to reach a revenue target, parcel vs LTL, each dot a group of customers, driven by a calculator
+   COLOUR white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
+   TYPE Spectral 500 + Inter
+   LAYOUT laptop: title and verdict with key figures, then a wide figure with controls; phone: title, figure, controls, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e8f2);--mut:light-dark(#5d6170,#a1a4b8);--rule:light-dark(#dcdde4,#2a2d42);--acc:light-dark(#1d2bd8,#8f99ff);--tint:light-dark(#f2f3f8,#151729);--off:light-dark(#c9ccd8,#3a3d55)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
+h2{font-size:clamp(25px,3vw,32px);margin:56px 0 14px}
+h3{font-size:21px;margin:30px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:48px;align-items:end}
+.lede{font-size:18px;max-width:62ch;margin-top:18px}
+.facts{display:grid;gap:18px;align-content:start}
+.fact b{display:block;font:600 clamp(24px,2.6vw,30px)/1.1 Spectral,Georgia,serif;letter-spacing:-.01em}
+.fact span{font-size:14px;color:var(--mut)}
+.figure{margin-top:36px;border-top:2px solid var(--ink);padding-top:18px}
+.figure h3{margin:0 0 4px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:20px}
+.card{background:var(--tint);padding:18px;display:grid;gap:12px;align-content:start}
+.card h4{margin:0;font:600 17px/1.3 Inter,system-ui,sans-serif}
+.card.ltl h4{color:var(--acc)}
+.big{font:600 clamp(36px,5vw,52px)/1 Spectral,Georgia,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.card.ltl .big{color:var(--acc)}
+.sub{font-size:14px;color:var(--mut);margin:0}
+.dots{display:flex;flex-wrap:wrap;gap:5px;min-height:57px;align-content:flex-start}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--ink);display:block;flex:none}
+.card.ltl .dots i{background:var(--acc)}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acc);background:transparent}
+input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-top:14px}
+.row .ctl{flex:1 1 260px}
+button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:56px;max-width:1140px;margin:0 auto}
+.aside{display:grid;gap:18px;align-content:start;position:sticky;top:24px}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px;margin:0}
+ul,ol{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:8px}
+.scroll{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);border-bottom:1.5px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:24px}
+.nav a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.src{font-size:14px;color:var(--mut)}
+.src li{margin-bottom:4px;overflow-wrap:anywhere}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.cols,.top{grid-template-columns:minmax(0,1fr);gap:24px}.facts{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}.aside{position:static}}
+@media(max-width:640px){.seg{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Skip parcel refunds for small online sellers; truck freight bills for small manufacturers are the better opening</h1>
+   <p class="lede">I ranked freight auditing first on the ideas page. After research, the version I described doesn’t hold up. Parcel auditing is crowded, prices are heading toward free, UPS and FedEx have suspended most late-delivery refunds on ground services, and many small sellers can’t claim refunds at all. Less-than-truckload (LTL) freight bills are different: errors are larger, the dispute window is longer, and the audit firms mostly serve bigger shippers.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>35–50%</b><span>of refunds is what most parcel audit firms charge; one gives it away</span></div>
+   <div class="fact"><b>1–5%</b><span>of parcel spend recovered (vendor estimate)</span></div>
+   <div class="fact"><b>$50–400</b><span>per LTL reclassification charge (vendor estimate)</span></div>
+  </div>
+ </div>
+
+ <div class="wrap figure" id="calc">
+  <h3>An LTL audit business needs about a quarter as many customers</h3>
+  <p class="small">Customers needed to reach a yearly revenue target, at typical spend, recovery and fee for each segment. Each dot is five customers. Move the controls to test your own numbers.</p>
+  <div class="row">
+   <div class="ctl"><label for="target">Your yearly revenue target <output id="o-target"></output></label><input type="range" id="target" min="100000" max="2000000" step="50000" value="500000"></div>
+   <button type="button" id="reset">Reset to defaults</button>
+  </div>
+  <div class="seg">
+   <div class="card" id="c-p">
+    <h4>Parcel audit for small online sellers</h4>
+    <div><div class="big" id="n-p"></div><p class="sub" id="t-p"></p></div>
+    <div class="dots" id="d-p" aria-hidden="true"></div>
+    <div class="ctl"><label for="p-spend">Customer’s yearly parcel spend <output id="o-p-spend"></output></label><input type="range" id="p-spend" min="50000" max="2000000" step="25000" value="200000"></div>
+    <div class="ctl"><label for="p-rec">Share of spend recovered <output id="o-p-rec"></output></label><input type="range" id="p-rec" min="0.5" max="8" step="0.5" value="2"></div>
+    <div class="ctl"><label for="p-fee">Your fee, share of refunds <output id="o-p-fee"></output></label><input type="range" id="p-fee" min="0" max="50" step="5" value="35"></div>
+   </div>
+   <div class="card ltl" id="c-l">
+    <h4>LTL freight audit for small manufacturers</h4>
+    <div><div class="big" id="n-l"></div><p class="sub" id="t-l"></p></div>
+    <div class="dots" id="d-l" aria-hidden="true"></div>
+    <div class="ctl"><label for="l-spend">Customer’s yearly LTL spend <output id="o-l-spend"></output></label><input type="range" id="l-spend" min="50000" max="3000000" step="25000" value="500000"></div>
+    <div class="ctl"><label for="l-rec">Share of spend recovered <output id="o-l-rec"></output></label><input type="range" id="l-rec" min="0.5" max="10" step="0.5" value="3"></div>
+    <div class="ctl"><label for="l-fee">Your fee, share of refunds <output id="o-l-fee"></output></label><input type="range" id="l-fee" min="0" max="50" step="5" value="35"></div>
+   </div>
+  </div>
+  <p class="small" style="margin-top:12px">Defaults are my assumptions. Recovery rates come from audit vendors’ own estimates, which run high: 1–5% for parcel, 1–10% for LTL.</p>
+ </div>
+
+ <nav class="wrap nav" aria-label="Sections">
+  <a href="#holds">What holds up</a><a href="#problems">Why parcel fails</a><a href="#ltl">The LTL opening</a><a href="#product">The product</a><a href="#risks">Risks</a><a href="#next">Next steps</a>
+ </nav>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="cols">
+  <article>
+   <h2 id="holds">Billing errors are real and customers pay only for results</h2>
+   <ul>
+    <li><strong>Easy to sell.</strong> The customer pays a share of money you recover, so trying you costs nothing.</li>
+    <li><strong>Carriers bill wrong often.</strong> Vendors estimate 1–9% of LTL spend is billed in error. Reweighs and reclassifications move single LTL bills by 5–25%.</li>
+    <li><strong>AI fits the work.</strong> It reads invoices, bills of lading, scale tickets and rate sheets, compares them and drafts the dispute with evidence. Until recently that took a clerk.</li>
+   </ul>
+
+   <h2 id="problems">Parcel refunds for small sellers fail on four counts</h2>
+   <h3>1. The market is crowded and the price is falling to zero</h3>
+   <div class="scroll">
+    <table class="stack">
+     <thead><tr><th>Company</th><th>How it charges</th></tr></thead>
+     <tbody>
+      <tr><td>Refund Retriever</td><td>40–50% of refunds, by spend</td></tr>
+      <tr><td>AuditShipment</td><td>50% of refunds up to $500k spend; no monthly fee</td></tr>
+      <tr><td>LateShipment (OneAudit)</td><td>About 35% of refunds</td></tr>
+      <tr><td>ShipScience</td><td>35% of refunds, or $0.08 per shipment</td></tr>
+      <tr><td>Sifted</td><td>Flat platform fee by volume</td></tr>
+      <tr><td>Reveel</td><td>Audit free, shipper keeps 100%; earns on a wider platform</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p>Others include ShipKeep, Lojistic and Dispatch. When a funded company gives the audit away to sell something else, a bootstrapped company can’t make a living charging for it.</p>
+
+   <h3>2. Ground late-delivery refunds have mostly stopped</h3>
+   <p>Late-delivery refunds were the easiest money in parcel auditing. UPS’s guarantee is suspended for Ground, Ground Saver, 3 Day Select and 2nd Day Air. FedEx’s is suspended for Ground, Home Delivery, 2Day and Express Saver, and covers only overnight services and 2Day A.M. Small sellers ship mostly ground, so what’s left is billing errors: wrong surcharges, size-based pricing errors, address corrections and duplicates.</p>
+
+   <h3>3. Many small sellers can’t claim at all</h3>
+   <p>UPS and FedEx refund only the party that paid and can refuse claims from anyone else. Sellers who buy labels through ShipStation, Shippo, Pirate Ship or Amazon often ship on the platform’s account, so the refund belongs to the platform. Sellers with their own carrier accounts are bigger, and the firms above already chase them.</p>
+
+   <h3>4. Revenue per customer is thin and shrinks</h3>
+   <p>A seller spending $200k a year who recovers 2% gets back $4,000. At 35% you earn $1,400 a year. As the seller fixes the causes, recoveries fall, the savings look smaller and they leave. Claims must also be filed within 15 days, so you need live access to their carrier accounts from day one.</p>
+
+   <h2 id="ltl">LTL freight bills are the better opening</h2>
+   <p>LTL means shipments too big for parcel and too small for a full truck: pallets from small manufacturers, distributors and wholesalers. The bills are more complex, so errors are bigger and harder to spot:</p>
+   <ul>
+    <li><strong>Larger errors per bill.</strong> Vendors estimate reclassification hits 5–10% of LTL shipments at $50–400 each, plus reweighs and extra charges such as liftgate, residential and inside delivery that may not have happened.</li>
+    <li><strong>More time to dispute.</strong> Guides cite a 180-day window to contest motor carrier bills, versus 15 days for parcel refunds. You can work from a monthly batch of invoices, not live account access.</li>
+    <li><strong>The class system changed recently.</strong> My understanding is that the national freight classification moved many items to density-based classes in 2025, which should mean more class disputes for a while. Verify this before relying on it.</li>
+    <li><strong>The established firms aim higher.</strong> AFS, Intelligent Audit, Cass and TLI mostly serve mid-size and large shippers, or bundle auditing with freight brokerage. One vendor says its approach pays off above about $3M in freight spend. Below that is underserved.</li>
+    <li><strong>About four times the revenue per customer.</strong> A shipper spending $500k on LTL who recovers 3% gets back $15,000. At 35% you earn $5,250, against $1,400 from a typical parcel customer.</li>
+   </ul>
+
+   <h3 id="product">What the product would do</h3>
+   <ul>
+    <li><strong>Read the accounts-payable inbox.</strong> Collect freight invoices, bills of lading, delivery receipts and scale tickets in one place.</li>
+    <li><strong>Check each bill</strong> against the quoted rate, the declared weight and class, and accessorial charges actually requested.</li>
+    <li><strong>Build the dispute</strong> with evidence: product dimensions and density, photos, the original bill of lading. File it and track the deadline.</li>
+    <li><strong>Prevent errors at shipping time.</strong> A class and density checker for each product, sold as a subscription. This answers the shrinking-recovery problem: once audits find less, the customer still pays for prevention.</li>
+   </ul>
+
+   <h3 id="risks">What could go wrong</h3>
+   <ul>
+    <li><strong>Brokers hide the carrier bill.</strong> Many small shippers book LTL through brokers or online freight marketplaces, and the broker handles disputes. Those customers may have little to audit. Brokers could also be partners: white-label the audit for them.</li>
+    <li><strong>Disputes are slow and carriers push back.</strong> Recovering money can take months, which delays your revenue.</li>
+    <li><strong>Small LTL spend is too small.</strong> Below about $100k a year, recoveries won’t justify the setup for either side.</li>
+    <li><strong>Vendor numbers run high.</strong> Every recovery rate here comes from firms that sell audits. Measure your own before trusting them.</li>
+   </ul>
+
+   <h2 id="next">Audit five shippers by hand before building</h2>
+   <ol>
+    <li>Get three months of LTL invoices and bills of lading from five manufacturers or distributors spending $250k–2M a year. Audit them by hand and measure what you recover.</li>
+    <li>Count how many book directly with carriers and how many through brokers. If most use brokers, talk to three brokers about white-labeling.</li>
+    <li>Confirm the dispute rules, the 180-day window and the 2025 classification changes with a freight attorney or the carriers’ rules tariffs.</li>
+    <li>If you still want parcel, sell to 3PLs, which hold carrier accounts for many sellers, not to sellers one by one.</li>
+   </ol>
+   <p class="small">Companion pages: <a href="https://claude.ai/artifact/P2DbrGRRvxm2wjBdbRpyBR">Bootstrappable AI business ideas</a> · <a href="https://claude.ai/artifact/Gu8HwqBTxrjRV8atu6K7Pv">Self-managed HOA software evaluation</a></p>
+
+   <h2 id="sources">Sources</h2>
+   <ul class="src">
+    <li><a href="https://www.fulfill.com/blog-posts/ups-fedex-late-delivery-refunds">Fulfill.com, UPS and FedEx late-delivery refunds 2026</a></li>
+    <li><a href="https://smallparcel.com/blog/fedex-ups-money-back-guarantees/">SmallParcel, what the guarantees still cover</a> · <a href="https://blog.shipplug.com/holiday-2026-late-delivery-refunds-fedex-and-ups-changes">ShipPlug, holiday 2026 changes</a></li>
+    <li><a href="https://www.darrigoconsulting.com/blog/ups-late-delivery-refund-money-back-guarantee">D’Arrigo Consulting, UPS guaranteed service refund</a> · <a href="https://dispatch.ly/blog/fedex-late-delivery-refund">Dispatch, FedEx late delivery refund</a></li>
+    <li><a href="https://www.lateshipment.com/alternatives/refund-retriever/">LateShipment, Refund Retriever alternatives</a> · <a href="https://www.auditshipment.com/pricing.html">AuditShipment pricing</a></li>
+    <li><a href="https://www.freehand.ai/articles/best-parcel-audit-software">Freehand, parcel audit software compared</a> · <a href="https://www.sendcloud.com/blog/best-parcel-audit-software-for-ecommerce/">Sendcloud, parcel audit software</a></li>
+    <li><a href="https://reveelgroup.com/?p=12836">Reveel, parcel audit and claims</a> · <a href="https://www.shipscience.com/sifted-vs-reveel-which-parcel-intelligence-platform-is-better-2026/">ShipScience, Sifted vs Reveel</a></li>
+    <li><a href="https://www.wearewarp.com/warp-blogs/freight-invoice-audit-guide">Warp, freight invoice audit guide</a> · <a href="https://afs.net/blog/stats-incredible-common-ltl-invoice-errors/">AFS, common LTL invoice errors</a></li>
+    <li><a href="https://beancount.io/blog/2026/09/21/freight-invoice-audit-recover-overcharges-duplicate-charges-guide">Beancount, freight invoice audit guide</a> · <a href="https://www.spscommerce.com/community/articles/re-classifications-and-re-weighs-for-freight-shipping">SPS Commerce, reclassifications and reweighs</a></li>
+    <li><a href="https://shiptli.com/freight-services/freight-audit/freight-audit-for-manufacturers/">TLI, freight audit for manufacturers</a></li>
+   </ul>
+  </article>
+
+  <aside class="aside" aria-label="Margin notes">
+   <p class="note">Verdict: parcel refunds for small sellers is a poor bootstrapped bet. LTL auditing for small manufacturers is worth a hand-run test.</p>
+   <p class="note">This reverses my earlier ranking. On the ideas page, parcel auditing should drop below insurance-certificate tracking and public records requests.</p>
+   <p class="note">Refund-guarantee rules change often, sometimes by season. Check UPS’s and FedEx’s own pages for current terms.</p>
+  </aside>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const defs={target:500000,'p-spend':200000,'p-rec':2,'p-fee':35,'l-spend':500000,'l-rec':3,'l-fee':35};
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v%1e6?2:0).replace(/\.?0+$/,'')+'M':'$'+Math.round(v).toLocaleString('en-US');
+function seg(k){
+ const spend=+$(k+'-spend').value,rec=+$(k+'-rec').value,fee=+$(k+'-fee').value,target=+$('target').value;
+ $('o-'+k+'-spend').textContent=money(spend);
+ $('o-'+k+'-rec').textContent=rec+'%';
+ $('o-'+k+'-fee').textContent=fee+'%';
+ const back=spend*rec/100,per=back*fee/100;
+ const n=per>0?Math.ceil(target/per):0;
+ $('n-'+k).textContent=per>0?n.toLocaleString('en-US')+' customers':'No revenue';
+ $('t-'+k).textContent=per>0?`Each recovers ${money(back)} a year; you keep ${money(per)}.`:'At a 0% fee you earn nothing from recoveries.';
+ const dots=Math.min(Math.ceil(n/5),400);
+ $('d-'+k).innerHTML='<i></i>'.repeat(dots)+(n/5>400?'<span class="sub">and more</span>':'');
+}
+function update(){$('o-target').textContent=money(+$('target').value);seg('p');seg('l')}
+Object.keys(defs).forEach(k=>$(k).addEventListener('input',update));
+$('reset').addEventListener('click',()=>{Object.entries(defs).forEach(([k,v])=>{$(k).value=v});update()});
+update();
+}
+</script>
+</body>
+</html>
